@@ -1,35 +1,40 @@
 # protoc-gen-workato
 
-This is a [Workato Connector](https://docs.workato.com/developing-connectors/sdk.html) generator for Google Protocol Buffers compiler `protoc`. The plugin generates a Connector file based on your publicly tagged methods.
+This is a [Workato Connector](https://docs.workato.com/en/developing-connectors/sdk) generator for Google Protocol Buffers compiler `protoc`. The plugin generates a Connector file based on your publicly tagged methods.
 
 ## Installation
 
 ```bash
-go install github.com/SafetyCulture/protoc-gen-workato@latest
+go install github.com/SafetyCulture/protoc-gen-workato/cmd/protoc-gen-workato@latest
 ```
 
 ## Usage
 
-The plugin is invoked by passing the --workato_out, and --workato_opt options to the protoc compiler. The option has the following format:
+The plugin is invoked by passing the `--workato_out` and `--workato_opt` options to the protoc compiler. `--workato_opt` is the path to the plugin's YAML config file (defaults to `config.yaml` when omitted), and the generated connector is written to the `--workato_out` directory:
 
 ```bash
---doc_opt=workato/config.yaml
+protoc --workato_out=. --workato_opt=workato/config.yaml protos/*.proto
 ```
 
 Generation of the actions in workato relies on the usage of [`google.api.http`](https://github.com/googleapis/googleapis/blob/master/google/api/http.proto#L46) and [`grpc.gateway.protoc_gen_openapiv2.options`](https://github.com/grpc-ecosystem/grpc-gateway/blob/master/protoc-gen-openapiv2/options/annotations.proto) annotations.
 
-A complete example can be found in `proto/`.
+A complete example proto can be found in `fixtures/tasks.proto`, with the expected generated connector in `.snapshots/`.
 
 ## Development
 
 This repo uses [buf](https://buf.build) to build Protocol Buffers.
 ```bash
-brew tap bufbuild/buf
-brew install buf
+brew install bufbuild/buf/buf
 ```
 To generate the image for fixtures run `buf build -o fixtures/image.bin`.
 To generate the annotations Go package run `buf generate`.
 Example `buf generate s12/protobuf/workato/annotations.proto`.
+
+Run the full test suite and linters before opening a PR (see `REVIEW.md` for review guidelines):
+```bash
+go test ./...
+pre-commit run -a
+```
 
 ## Testing
 ```bash
@@ -41,11 +46,11 @@ After you are happy with the results, to update the snapshot run this command:
 UPDATE_SNAPSHOTS=true go test -v -run TestGenerateWorkatoConnector
 ```
 
-To test locally, you can use this command in `cmd/protoc-gen-workato` folder
+To test locally, you can use this command in the `cmd/protoc-gen-workato` folder
 ```bash
 go install ./...
 ```
-Will install in your `go/bin` folder a binary with the name `protoc-gen-workato`
+This installs a binary named `protoc-gen-workato` in your `go/bin` folder.
 After this, go to the APISchema repository and run:
 ```bash
 buf generate --template buf.gen.workato.yaml -o "_generated/workato"
