@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+# yaml-language-server:$schema=https://coderabbit.ai/integrations/schema.v2.json
 ---
 inheritance: true
 knowledge_base:
@@ -9,26 +9,29 @@ reviews:
   path_instructions:
     - path: "extensions/**"
       instructions: >-
-        High-risk path (see REVIEW.md). These transformers expose plugin options to
-        generated output. Flag any change that is not backward compatible with
-        protos in other repositories, and any behaviour change without a fixture.
+        High-risk path (see REVIEW.md). These transformers expose plugin options
+        to generated output. Flag any change that is not backward compatible
+        with protos in other repositories, and any behaviour change without a
+        fixture.
     - path: "s12/protobuf/workato/annotations.proto"
       instructions: >-
-        High-risk path (see REVIEW.md). This is the public option contract consumed
-        by other repositories' protos. Flag removed, renumbered or retyped fields and
-        any change that is not backward compatible.
+        High-risk path (see REVIEW.md). This is the public option contract
+        consumed by other repositories' protos. Flag removed, renumbered or
+        retyped fields and any change that is not backward compatible.
     - path: ".snapshots/**"
       instructions: >-
-        High-risk path (see REVIEW.md). Expected generator output, a contract with
-        Workato. Check each diff matches the intent stated in the PR description and
-        flag unexplained or incidental changes. Do not review style.
+        High-risk path (see REVIEW.md). Expected generator output, a contract
+        with Workato. Check each diff matches the intent stated in the PR
+        description and flag unexplained or incidental changes. Do not review
+        style.
     - path: ".github/workflows/**"
       instructions: >-
-        High-risk path (see REVIEW.md). CI and security scanning. Flag removed or
-        weakened checks, broader permissions, unpinned third-party actions and
-        secret exposure.
-    - path: "{.github/CODEOWNERS,REVIEW.md,.coderabbit.yaml,.github/PULL_REQUEST_TEMPLATE.md,CLAUDE.md,.claude/**,.mcp.json}"
+        High-risk path (see REVIEW.md). CI and security scanning. Flag removed
+        or weakened checks, broader permissions, unpinned third-party actions
+        and secret exposure.
+    - path: "{.github/CODEOWNERS,REVIEW.md,.coderabbit.yaml,.github/\
+        PULL_REQUEST_TEMPLATE.md,CLAUDE.md,.claude/**,.mcp.json}"
       instructions: >-
         High-risk path (see REVIEW.md). Review controls and agent configuration.
-        Flag anything that weakens human approval or lets an AI reviewer approve or
-        merge.
+        Flag anything that weakens human approval or lets an AI reviewer approve
+        or merge.
